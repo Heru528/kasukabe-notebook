@@ -1,0 +1,26 @@
+node_modules/
+dist/
+test-output/
+*.log
+
+# Personal records, local runtime state, backups and exports
+.runtime/
+数据库/
+工作记录/
+工作时长/
+待做事项/
+备份/
+导出/
+数据/
+notebook.json
+notebook.json.*
+*.damaged-*
+*.tmp
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Use the locally installed Windows font; do not redistribute the system font.
+assets/rounded.ttf

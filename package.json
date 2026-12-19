@@ -1,0 +1,34 @@
+{
+  "name": "kasukabe-notebook",
+  "version": "2.0.0",
+  "description": "春日部记事本 · 本地工作与生活记录",
+  "main": "src/main.js",
+  "author": "Local Notebook",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/store.test.js",
+    "build": "electron-builder --win dir"
+  },
+  "build": {
+    "appId": "local.kasukabe.notebook",
+    "productName": "春日部记事本",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "assets/app.ico",
+      "signAndEditExecutable": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^44.7.2",
+    "electron-builder": "^26.15.3"
+  }
+}
