@@ -5,6 +5,9 @@ test-output/
 
 # Personal records, local runtime state, backups and exports
 .runtime/
+设置/
+桌面小新.json
+assets/faces/
 数据库/
 工作记录/
 工作时长/

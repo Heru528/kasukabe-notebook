@@ -1,6 +1,6 @@
 {
   "name": "kasukabe-notebook",
-  "version": "2.0.0",
+  "version": "2.4.0",
   "description": "春日部记事本 · 本地工作与生活记录",
   "main": "src/main.js",
   "author": "Local Notebook",
@@ -19,6 +19,7 @@
     "files": [
       "src/**/*",
       "assets/**/*",
+      "!assets/rounded.ttf",
       "package.json"
     ],
     "win": {
