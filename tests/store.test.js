@@ -120,3 +120,17 @@ test('version one data gains daily exports without changing existing records',t=
   assert.deepEqual(upgraded.days,old.days);assert.deepEqual(upgraded.sessions,old.sessions);assert.equal(upgraded.revision,7);
   assert.equal(JSON.parse(fs.readFileSync(path.join(root,'工作时长','每日','2026-10-13.json'),'utf8')).totalMs,7200000);
 });
+test('mood and bond survive restart independently of diary and timer', t=>{
+ const {root,store}=fixture(t),date='2026-10-14';
+ store.act('play');
+ assert.deepEqual(store.read().days,{});
+ store.act('moodSave',{date,mood:'难过',note:'下雨'});
+ store.act('diarySave',{date,title:'日记',body:'工作',mood:'平静'});
+ assert.equal(store.read().days[date].moodNote,'下雨');
+ store.act('moodSave',{date,mood:'超开心',note:'晴天'});
+ assert.throws(()=>store.act('moodSave',{date:'2026-10-15',mood:'晴朗'}));
+ const saved=new Store(root).read();
+ assert.equal(saved.days[date].body,'工作');
+ assert.equal(saved.days[date].moodNote,'晴天');
+ assert.equal(saved.bond,1);
+});

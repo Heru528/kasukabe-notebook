@@ -39,10 +39,50 @@ const assert = require('node:assert/strict');
     await win.locator('#history-search').fill('不存在的关键词'); assert.match(await win.locator('#archive-list').innerText(),/没找到/);
     await win.locator('#history-search').fill('核心要点'); assert.equal(await win.locator('.archive-item').count(),1);
     assert.deepEqual(errors,[]);
+    await win.click('nav [data-nav=mood]');
+    await win.click('[data-feel="超开心"]');
+    await win.fill('#mood-note','今天吃到了巧克力饼干！');
+    for(const act of ['pat','cheek','feed','dance']){
+      await win.click('.toys [data-play='+act+']');
+      await win.waitForSelector('.stage[data-move='+act+']');
+    }
+    await win.waitForTimeout(2900);
+    assert.equal(await win.locator('.faces image').count(),7);
+    assert.deepEqual(errors,[]);
+    const box=await win.locator('.room').boundingBox();
+    const tap=(x,y)=>win.mouse.click(box.x+box.width*x/500,box.y+box.height*y/410);
+    await tap(205,221);
+    await win.waitForSelector('.stage[data-move=pat]');
+    await tap(262,181);
+    await win.waitForSelector('.stage[data-move=cheek]');
+    for(let i=0;i<4;i++)await win.click('.toys [data-play=feed]');
+    await win.click('.bond button');
+    await win.waitForSelector('.stage[data-move=beam]');
+    await win.click('#mood-save');
+    await win.waitForSelector('.memories button');
+    await win.evaluate(()=>document.fonts.ready);
+    await win.screenshot({path:path.join(output,'07-mood.png')});
+    await win.click('nav [data-nav=history]');
+    await win.fill('#history-search','巧克力饼干');
+    assert.equal(await win.locator('.archive-item').count(),1);
+    assert.match(await win.innerText('.feeling-text'),/巧克力饼干/);
+    await win.click('nav [data-nav=diary]');
+    assert.equal(await win.inputValue('#diary-mood'),'超开心');
     const state=await win.evaluate(()=>window.notebook.read());
-    assert.equal(state.sessions.length,1); assert.equal(state.todos[0].done,true);
+    assert.equal(state.bond,11); assert.equal(state.sessions.length,1); assert.equal(state.todos[0].done,true);
+    await win.click('nav [data-nav=mood]');
+    await win.click('[data-play=alien]');
+    await win.waitForSelector('#sparks ellipse');
+    await win.click('.toys [data-play=feed]');
+    await win.waitForSelector('#cel',{state:'visible'});
+    await win.click('[data-play=alien]');
+    await win.waitForSelector('#sparks ellipse');
+    await win.click('nav [data-nav=home]');
+    await win.click('nav [data-nav=mood]');
+    await win.waitForSelector('.resting .rest-frame',{state:'visible'});
+    assert.deepEqual(errors,[]);
     await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].setSize(1000,720));
-    for(const target of ['home','timer','diary','history','todos']) {
+    for(const target of ['home','timer','diary','history','todos','mood']) {
       await win.locator(`nav [data-nav="${target}"]`).click();
       assert.equal(await win.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth),false,`Horizontal overflow on ${target}`);
     }
@@ -51,6 +91,6 @@ const assert = require('node:assert/strict');
     await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].close());
     await new Promise(resolve=>app.process().once('exit',resolve)); app=null;
     assert.equal(JSON.parse(fs.readFileSync(path.join(data,'数据库','notebook.json'),'utf8')).days[Object.keys(state.days)[0]].body,'退出前最后一笔');
-    console.log('UI smoke passed: navigation, timer, todos/subtasks, sync, autosave, search, close flush, all 5 pages at 1000x720.');
-  } finally { if(app) await app.close(); fs.rmSync(data,{recursive:true,force:true}); }
+    console.log('UI smoke passed: navigation, timer, todos/subtasks, sync, autosave, search, close flush, all 6 pages at 1000x720.');
+  } finally { if(app) await app.close(); fs.rmSync(data,{recursive:true,force:true,maxRetries:5,retryDelay:300}); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
