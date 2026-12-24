@@ -60,12 +60,13 @@ class Store {
     try { fs.writeFileSync(fd, text, 'utf8'); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
     fs.renameSync(temp, file);
   }
-  persist(state) {
+  persist(state, onlyBond = false) {
     const text = JSON.stringify(state, null, 2);
     if (fs.existsSync(this.file)) fs.copyFileSync(this.file, this.file + '.previous');
     this.atomic(this.file, text);
     try {
       this.atomic(path.join(this.root, '备份', dateKey(this.clock()) + '.json'), text);
+      if (onlyBond) { this.warning = ''; return; }
       const days = {}, months = {}, previous = this.state;
       for (const session of state.sessions) for (const part of splitSession(session)) {
         const row = { ...part, label: session.label, notes: session.notes || '', sessionId: session.id };
@@ -78,7 +79,7 @@ class Store {
       for (const date of new Set([...oldDates, ...Object.keys(state.days), ...Object.keys(days), ...(state.active ? [dateKey(state.active.start)] : [])])) {
         const sessions = (days[date] || []).sort((a, b) => a.start - b.start);
         const work = { date, totalMs: sessions.reduce((n, s) => n + s.ms, 0), sessions, activeSession: state.active && dateKey(state.active.start) === date ? state.active : null };
-        const day = state.days[date] || { title: '', body: '', mood: '晴朗', completions: [] };
+        const day = state.days[date] || { title: '', body: '', mood: '', completions: [] };
         this.derived(path.join(this.root, '工作记录', date + '.json'), { ...day, ...work });
         this.derived(path.join(this.root, '工作时长', '每日', date + '.json'), work);
       }
@@ -94,7 +95,7 @@ class Store {
   read() { return { ...structuredClone(this.state), dataRoot: this.root, warning: this.warning }; }
   act(type, payload = {}) {
     const state = structuredClone(this.state), now = this.clock();
-    const dayFor = date => state.days[validDate(date)] ||= { title: '', body: '', mood: '晴朗', completions: [] };
+    const dayFor = date => state.days[validDate(date)] ||= { title: '', body: '', mood: '', completions: [] };
     const todoFor = id => { const t = state.todos.find(t => t.id === id); if (!t) throw Error('待做事项不存在'); return t; };
     const sessionFor = id => { const s = state.sessions.find(s => s.id === id); if (!s) throw Error('工作时段不存在'); return s; };
     const str = value => String(value ?? '').slice(0, 200000);
@@ -146,9 +147,21 @@ class Store {
       case 'draftSave':
         if (!['timer', 'todo', 'subtasks'].includes(payload.key)) throw Error('未知草稿类型');
         state.drafts[payload.key] = structuredClone(payload.value); break;
+      case 'play':
+        state.bond = (state.bond || 0) + 1; break;
+      case 'moodSave': {
+        if (validDate(payload.date) > dateKey(now)) throw Error('请选择今天或过去的日期');
+        const day = dayFor(payload.date);
+        day.mood = str(payload.mood);
+        day.moodNote = str(payload.note);
+        day.moodAt = day.mood || day.moodNote.trim() ? now : null;
+        break;
+      }
       case 'diarySave': {
         const day = dayFor(payload.date);
-        day.title = str(payload.title); day.body = str(payload.body); day.mood = str(payload.mood) || '晴朗'; day.updatedAt = now;
+        day.title = str(payload.title); day.body = str(payload.body); day.mood = str(payload.mood);
+        if (payload.explicitMood || day.mood && day.mood !== '晴朗') day.moodAt = now;
+        if (!day.mood && !day.moodNote?.trim()) day.moodAt = null; day.updatedAt = now;
         break;
       }
       case 'completionSave': {
@@ -208,7 +221,7 @@ class Store {
       default: throw Error('未知操作');
     }
     state.revision = (state.revision || 0) + 1;
-    this.persist(state); this.state = state;
+    this.persist(state, type === 'play' && !this.warning); this.state = state;
     return this.read();
   }
 }

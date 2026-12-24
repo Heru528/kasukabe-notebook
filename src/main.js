@@ -5,14 +5,22 @@ const { Store, dateKey } = require('./store');
 let window, store;
 const root = process.env.KASUKABE_DATA_ROOT || 'D:\\野原新之助';
 if (process.env.KASUKABE_DATA_ROOT) app.setPath('userData', path.join(root, '.runtime'));
+const petMode=process.argv.includes('--pet');
+const companion=require('./pet-main');
+if(petMode)app.setPath('userData',path.join(root,'设置','桌宠运行'));
 const locked = app.requestSingleInstanceLock();
 if (!locked) app.quit();
+else if(petMode){
+  app.whenReady().then(()=>companion.startPet(root));
+  app.on('window-all-closed',()=>app.quit());
+}
 else {
   app.on('second-instance', () => { if (window) { if (window.isMinimized()) window.restore(); window.show(); window.focus(); } });
   app.whenReady().then(() => {
     try { store = new Store(root); }
     catch (e) { dialog.showErrorBox('春日部记事本 · 无法读取数据', e.message); app.quit(); return; }
     Menu.setApplicationMenu(null);
+    ipcMain.on('open-pet',()=>companion.launch(true));
     ipcMain.handle('state', () => store.read());
     ipcMain.handle('action', (_event, type, payload) => {
       try { return { ok: true, state: store.act(type, payload) }; }

@@ -1,0 +1,93 @@
+.history-stats{background:#fffdfb;box-shadow:var(--shadow)}
+.history-stats span,.history-stats em{font-size:13px;color:#625673}
+.history-stats strong{color:#563977;font-weight:800}
+.history-stats>div{flex-wrap:wrap;gap:5px}
+.calendar-head{background:#ebe3f9;padding:4px 6px;border-radius:12px}
+.calendar-head input,.calendar-head .icon-button{color:#51366d;font-weight:700;font-size:15px}
+.calendar-grid .weekday,.calendar-legend{color:#756589;font-size:12px}
+.cal-day{font-size:14px;color:#5f596a}
+.cal-day.has-record{font-weight:700;color:#593880;background:#f2edfd}
+.cal-day.today{outline:1.5px solid #b16e45;outline-offset:-2px}
+.cal-day.selected{color:#fff;background:#674492;outline:none}
+.cal-day.has-record:after,.calendar-legend i{background:#8556b0;width:5px;height:5px}
+.cal-day.selected:after{background:#ffe495}
+.cal-day:hover:not(.selected){background:#e8dcf4}
+.archive-list{grid-template-columns:minmax(0,1fr)}
+.archive-item{background:#fff;border-color:#e0d9e9}
+.archive-item.selected{background:#f4edff;border-color:#9c80bd;box-shadow:inset 4px 0 #765199}
+.archive-item strong{color:#3c304a;font-size:15px;font-weight:700}
+.archive-item p,.archive-item small,.archive-item .row{font-size:12px;color:#665775}
+.search-wrap{background:white;border-color:#c5b3db}
+.search-wrap input{font-size:13px}
+.search-wrap svg,.search-wrap input::placeholder{color:#705c87}
+.history-detail .date-label{font-size:14px;font-weight:700;color:#66408b}
+.history-detail #edit-history{background:#674492;color:white;font-size:13px}
+.history-detail .read-title{color:#372849;font-weight:800;overflow-wrap:anywhere}
+.history-detail .pill{background:#efe8fb;color:#5e4085;font-size:13px;padding:6px 10px}
+.history-detail .pill:first-child{background:#ffeadc;color:#8b432d}
+.history-detail .pill:last-child{background:#def3e7;color:#205f4e}
+.history-detail .read-section-title{background:#f2ecfc;color:#57377d;border:0;border-left:4px solid currentColor;padding:10px 12px;border-radius:4px 11px 11px 4px;font-size:16px;font-weight:700;gap:9px;flex-wrap:wrap}
+.history-detail .work-title{background:#e6f2ff;color:#285c90}
+.history-detail .finished-title{background:#e2f3e9;color:#27634f}
+.history-detail .feelings-title{background:#ffecdf;color:#9a4624}
+.history-detail .feeling-text{background:none;padding:0;line-height:1.9}
+.read-section-title .text-button{font-size:13px;color:inherit}
+.read-section-title>svg{width:19px;height:19px}
+.history-detail .timeline-time strong,.history-detail .timeline-time span{font-size:14px;color:#365a80}
+.history-detail .timeline-track i{background:#4989ce}
+.history-detail .timeline-track:after{background:#bbd8f5}
+.history-detail .timeline-top h3,.history-detail .completion-title b{font-size:16px;color:#2c3640;font-weight:700}
+.history-detail .timeline-content p,.history-detail .timeline-content small,.history-detail .blank-note{font-size:14px;color:#5c6070}
+.history-detail .duration-badge{background:#e8f2ff;color:#234f7c;font-size:12px}
+.todo-main .section-top h2,.todo-add-panel .section-top h2{font-size:19px;color:#194e46}
+.todo-main .count-label{color:#9e3e22;background:#ffebdf;padding:6px 11px;border-radius:15px;font-size:13px}
+.todo-tabs{gap:6px;border:0;margin:15px 0 20px;flex-wrap:wrap}
+.todo-tabs button{padding:9px 13px;background:#eff2f0;border-radius:12px;color:#465e59;font-size:14px}
+.todo-tabs button.active{background:#206254;color:white;font-weight:700}
+.todo-tabs button.active:after{display:none}
+.todo-tabs button>span{font-size:12px;color:inherit;background:#ffffff40}
+.todo-item{background:#fff;border:1px solid #d4e4de;border-left:5px solid #37877a}
+.todo-item:has(.today){border-left-color:#e89332}
+.todo-item:has(.overdue){border-left-color:#cd503d}
+.todo-item.done{border-color:#d2e4dc;background:#eff6f2}
+.todo-text h3{font-size:17px;color:#173e37;font-weight:700}
+.todo-text p{font-size:14px;color:#465c58}
+.todo-check{border:2px solid #3b786d;width:23px;height:23px}
+.done .todo-check{background:#257463;color:#fff}
+.done .todo-text h3,.subtask-line .checked{color:#5e736f}
+.todo-line .icon-button svg{width:17px;height:17px}
+.todo-line .icon-button{color:#426e65}
+.todo-line .delete-icon{color:#b05545}
+.todo-meta{font-size:12px;gap:6px}
+.todo-meta span{background:#edf3f6;color:#435f71;padding:4px 8px;border-radius:7px}
+.todo-meta .today{background:#ffedcb;color:#864607}
+.todo-meta .overdue{background:#ffe3de;color:#9e3021}
+.todo-meta .finished{background:#d5eade;color:#205c49}
+.subtask-line{font-size:14px;color:#344c44;gap:10px;overflow-wrap:anywhere}
+.subtask-line input{width:16px;height:16px;flex-shrink:0}
+.subtask-form{border-color:#a6c6ba;background:white}
+.subtask-form input,.subtask-form button,.todo-sync,.todo-form>label{font-size:13px;color:#235949}
+.subtask-form button{font-weight:700}
+.todo-add-panel{background:#e4f4ee;border:1px solid #9ccabc}
+.todo-add-panel .section-top h2 svg{color:#256752}
+.todo-form input,.todo-form textarea{background:#fff;color:#253f36;border-color:#afd2c5;font-size:14px}
+.todo-form input::placeholder,.todo-form textarea::placeholder,.subtask-form input::placeholder{color:#667772}
+.todo-form .btn.primary{background:#196555;font-size:15px}
+.todo-form .btn.primary:hover{background:#0d5042}
+.draft-hint{font-size:12px;color:#456b61}
+.todo-progress{background:#fff1cf;border-color:#eed28d}
+.todo-progress strong,.todo-progress p,.todo-progress>span,.todo-progress em{color:#89501f}
+.todo-progress>span,.todo-progress em{font-size:13px}
+.faces button>svg{border-radius:0}
+#chase,.lounge,.rest-hits,.resting #shin,.resting #foot-shadow,.resting .hits{display:none}
+.resting .lounge,.resting .rest-hits{display:inline}
+.rest-hits{cursor:pointer}
+.resting .screen{animation:channel 6s steps(1,end) infinite}
+@keyframes channel{35%{fill:#ffc4af}65%{fill:#b7e9b2}}
+@media(max-height:780px){nav{gap:3px}nav button{padding-block:10px}}
+@media(prefers-reduced-motion:reduce){.resting .screen{animation:none}}
+.stage[data-move=alien] #chase{display:block}
+.toys button:hover{box-shadow:0 3px #6c3a271c}
+.stage[data-move=alien] + .bond + .toys [data-play=alien]{background:#7447ab;color:white}
+.toys button:last-child{flex:1.45;background:#e8d9ff;color:#573674;font-weight:700}
+@media(max-width:1150px){.toys button{font-size:12px;padding:10px 3px}.todo-tabs button{padding:9px}.history-detail .date-label{font-size:13px}}

@@ -1,0 +1,44 @@
+@font-face{font-family:NotebookRound;font-weight:700 900;src:url('../assets/Swei-Black.woff2') format('woff2');font-display:swap}
+body{--ink:#403934;--red:#da5844;--muted:#766e65}
+h1,h2,.brand,.diary-title,.page-banner h2,.read-title,nav button.active{font-weight:800}
+nav button{font-size:15px}
+.sidebar{overflow:auto}
+.diary-body,.read-body,.completion textarea,.completion>p{color:#49483e;letter-spacing:.5px}
+.diary-body{line-height:40px}
+.mood-grid{display:grid;grid-template-columns:46fr 54fr;gap:22px}
+.play-panel,.mood-paper{border-radius:26px;background:#fffdf7;border:1px solid #ebdfcc;min-width:0;box-shadow:0 6px #efe9da;overflow:hidden}
+.mood-paper{display:flex;flex-direction:column;gap:16px;padding:clamp(18px,2.1vw,34px);position:relative}
+.mood-paper:before{content:'';position:absolute;right:24px;top:0;width:70px;height:19px;transform:rotate(9deg);background:repeating-linear-gradient(55deg,#ffb79d 0 6px,#ffd1b0 6px 12px)}
+.mood-paper small{color:#aa613d;font-size:14px}
+.mood-paper h2{font-size:25px;color:#583b31}
+.faces,.toys,.bond,.memories,.mood-foot{display:flex;align-items:center;gap:9px}
+.faces button{display:grid;justify-items:center;flex:1;padding:6px 0 9px;gap:6px;white-space:nowrap;font-size:13px;color:#64493c;border-radius:15px;border:2px solid transparent}
+.faces svg{width:100%;height:auto;max-width:55px;transition:transform .2s}
+.faces button:hover svg,.faces [aria-pressed=true] svg{transform:rotate(-9deg) translateY(-3px)}
+.faces [aria-pressed=true]{background:#fff1d8;border-color:#ffaf72}
+#mood-note{width:100%;resize:none;flex:1;min-height:134px;line-height:35px;font-size:18px;color:#493a33;padding:0 7px;border:none;border-radius:0;background:repeating-linear-gradient(transparent 0 34px,#eae1d1 34px 35px)}
+.mood-foot{justify-content:space-between;color:#846e60;font-size:13px}
+.stage{position:relative;background:#fff1c7}
+.room{display:block;width:100%;height:auto}
+.bubble{position:absolute;top:4%;left:50%;transform:translateX(-50%);background:white;border-radius:22px;padding:8px 16px;box-shadow:0 3px #95654325;white-space:nowrap;font-size:clamp(14px,1.2vw,19px);color:#65423b;pointer-events:none}
+.bubble:after{content:'';position:absolute;bottom:-9px;left:46%;border:6px solid transparent;border-top:6px solid white}
+.bond{padding:16px 5% 12px;color:#be574b}
+.bond progress{flex:1;width:10px;height:10px;border-radius:6px;overflow:hidden}
+.bond progress::-webkit-progress-bar{background:#fae7d8}
+.bond progress::-webkit-progress-value{background:#fa9383;border-radius:6px}
+.toys{padding:0 4% 18px}
+.toys button,.memories button{border-radius:14px;background:#ffebbb;padding:10px 7px;color:#674633;transition:transform .15s}
+.toys button{flex:1;white-space:nowrap}
+.toys button:nth-child(2){background:#ffdbd2}
+.toys button:nth-child(3){background:#d6eedc}
+.toys button:nth-child(4){background:#dfe7ff}
+.toys button:hover,.memories button:hover{transform:translateY(-3px)}
+.memories{margin:28px 0;flex-wrap:wrap;color:#826b5b}
+.memories h2{font-size:17px;margin-right:10px}
+.memories button,.feeling-text{background:#ffefdf;padding:10px 14px}
+.feeling-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;border-radius:14px;font-size:17px}
+.bond button{color:#a14227;background:#ffedae;border-radius:10px;padding:5px}
+.bond small{font-size:11px}
+@media(max-width:1150px){.faces{gap:2px}.mood-paper{gap:11px}.mood-grid{gap:14px}.faces button{font-size:12px}.toys{gap:4px}}
+@media(prefers-reduced-motion:reduce){.room *{animation:none!important}}
+@media(max-height:895px){.sidebar-tip{display:none}}

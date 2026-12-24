@@ -1,0 +1,51 @@
+body[data-page=home]{--wash:#fff1d6;--tint:#ffda9a;--accent:#9a5024;--sun:#ffce78;--scene:radial-gradient(ellipse 90px 28px at 10% 26%,#fff9 96%,transparent),radial-gradient(ellipse 74px 24px at 91% 14%,#fffa 97%,transparent),linear-gradient(#ffdbab,#fff7df 52%,#e9e3ee)}
+body[data-page=timer]{--wash:#ffede1;--tint:#f3ba9a;--accent:#a23c29;--scene:repeating-conic-gradient(from 8deg at 75% 34%,#fff4 0deg 6deg,transparent 6deg 14deg),linear-gradient(145deg,#ffe4c3,#ffd1ba 52%,#fff2d7)}
+body[data-page=diary]{--wash:#f3f7db;--tint:#d7e7b7;--accent:#416036;--scene:linear-gradient(90deg,#fff5 1px,transparent 1px) 0 0/23px 23px,linear-gradient(#fff6 1px,transparent 1px) 0 0/23px 23px,linear-gradient(145deg,#d6e9bb,#f7f7dc 68%,#caddad)}
+body[data-page=history]{--wash:#f6ebf6;--tint:#dfd2ef;--accent:#674d83;--scene:radial-gradient(circle,#fff9 1.5px,transparent 2px) 0 0/38px 38px,linear-gradient(155deg,#c3e2fa,#ebe2f4 42%,#ffdbcf 79%,#ffefcc)}
+body[data-page=todos]{--wash:#e4f6ef;--tint:#b4e1d3;--accent:#265e58;--scene:repeating-linear-gradient(135deg,#fff4 0 9px,transparent 9px 22px),linear-gradient(144deg,#bbe7da,#eef6df 60%,#f9e6b7)}
+body[data-page=mood]{--wash:#fff2e7;--tint:#ffcabe;--accent:#a23f3a;--scene:radial-gradient(circle,#fff9 2px,transparent 3px) 0 0/26px 26px,linear-gradient(146deg,#ffd4c4,#fff3d9 56%,#d7efe8)}
+body{background:var(--scene);background-attachment:fixed;--shadow:0 5px 0 #63452e09,0 10px 22px #57332109}
+.sidebar{background:linear-gradient(#fffdf7 50%,var(--wash));border:0;box-shadow:4px 0 24px #5341270a}
+nav button.active{background:var(--tint);color:var(--accent);box-shadow:inset 0 -3px #6032190c}
+.sidebar-tip{background:var(--wash);border-color:var(--tint)}
+.sidebar-tip p,.page-heading h1,#breadcrumb,.header-path .muted,.hero-copy h1{color:var(--accent)}
+header{border-color:#613f301a;font-size:12px}
+header,.page-heading p,footer,.header-separator,#save-status:not([data-pending=true]){color:#644f48}
+.page-heading h1{display:inline-block;position:relative;isolation:isolate}
+.page-heading h1:before{content:'';position:absolute;inset:63% -9px 0;background:#fffc;border-radius:50% 15% 40% 20%;z-index:-1;transform:rotate(-2deg)}
+.page-heading p{font-size:13px}
+.page-heading .btn,.heading-actions input,.heading-actions .btn{border-color:#59321619}
+.page-banner[data-scene],.welcome-hero{background:var(--wash);border:5px solid #fffef9;border-radius:23px;box-shadow:var(--shadow)}
+.page-banner[data-scene]{min-height:clamp(154px,14.9vw,232px);padding:18px 2.6%}
+.page-banner[data-scene] h2{color:var(--accent);font-weight:800;font-size:clamp(18px,1.55vw,25px)}
+.page-banner p,.page-banner .eyebrow,.hero-copy p{color:#725c4d;font-size:12px}
+.page-banner .eyebrow{font-size:10px;letter-spacing:2.4px}
+.page-banner[data-scene] .banner-art{left:31%;opacity:1}
+.page-banner[data-scene] .banner-art:after,.hero-art:after{background:linear-gradient(90deg,var(--wash) 0%,transparent 22%)}
+.page-banner[data-scene=timer] .banner-art{left:43%;background-position:center 47%}
+.page-banner[data-scene=diary] .banner-art{left:42%;background-position:center 46%}
+.page-banner[data-scene=history] .banner-art{left:45%;background-position:50% 53%}
+.page-banner[data-scene=todos] .banner-art{left:52%;background-position:center 31%}
+.page-banner>div:first-child{width:39%}
+.banner-sticker{top:8px;right:12px;bottom:auto;color:var(--accent);background:#fffc;font-size:10px}
+.hero-art{left:24%;background-position:60% 77%}
+.hero-art:after{background:linear-gradient(90deg,var(--wash),transparent 36%)}
+.hero-caption{bottom:6px}
+.panel,.home-card{box-shadow:var(--shadow)}
+.hits{cursor:pointer}
+.faces{gap:3px}
+.faces button{min-width:0}
+.faces button>svg{max-width:80px;overflow:hidden;border-radius:50%}
+.faces button:hover svg,.faces [aria-pressed=true] svg{transform:none}
+.faces [aria-pressed=true]{border-color:#e66f52;background:#ffead5;box-shadow:0 3px #f9be97}
+@media(max-width:1150px){.page-banner p{font-size:11px}.page-banner[data-scene] h2{font-size:17px}.hero-copy h1{font-size:25px}}
+.page-banner[data-scene] .banner-art:after{left:-1px;background:linear-gradient(90deg,var(--wash) 1px,transparent 12%)}
+.page-banner[data-scene=diary] .banner-art:after{background:linear-gradient(90deg,var(--wash) 1px,transparent 6%)}
+.hero-art:after{left:-1px}
+.page-banner[data-scene] .banner-sticker{display:none}
+.page-banner[data-scene=todos] .banner-art{mask-image:linear-gradient(90deg,transparent,black 13%)}
+.page-banner[data-scene=todos]{aspect-ratio:4.55}
+.page-banner[data-scene=todos] .banner-art{background-position:center 35%}
+.page-banner[data-scene=todos]>div:first-child{width:46%}
+@media(max-width:1150px){.page-banner[data-scene=todos] .banner-art{left:47%}}
+@media(min-width:1600px){.page-banner[data-scene] .banner-art{left:48%}.page-banner[data-scene=todos] .banner-art{left:56%}}

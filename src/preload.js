@@ -1,5 +1,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('notebook', {
+  pet: () => ipcRenderer.send("open-pet"),
   read: () => ipcRenderer.invoke('state'),
   act: (type, payload) => ipcRenderer.invoke('action', type, payload),
   openData: () => ipcRenderer.invoke('open-data'),
