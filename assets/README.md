@@ -6,4 +6,5 @@
 
 主题图片来自项目使用者提供的参考素材；相关角色和图片的权利归原权利人所有。本仓库未对第三方素材另行授予开源许可。
 
-记录字体优先使用 Windows 本机已安装的幼圆（YouYuan）字体。Windows 系统字体文件不随源码上传；本地开发目录中可选的 `rounded.ttf` 已加入 `.gitignore`。
+字体使用 [狮尾圆体](https://github.com/max32002/swei-gothic) CJK SC Regular 和 Black，授权见 Swei-OFL.txt。
+心情小屋使用新生成的表情图集 feelings.png 和基于用户参考图制作的动作图集 poses.png 和 lounge.png。角色权利归原权利方。
